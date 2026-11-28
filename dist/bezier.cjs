@@ -432,8 +432,13 @@ var utils = {
     if (order === 2) {
       const a2 = aligned[0].y, b2 = aligned[1].y, c2 = aligned[2].y, d2 = a2 - 2 * b2 + c2;
       if (d2 !== 0) {
-        const m1 = -sqrt(b2 * b2 - a2 * c2), m2 = -a2 + b2, v12 = -(m1 + m2) / d2, v2 = -(-m1 + m2) / d2;
-        return [v12, v2].filter(reduce);
+        const offset = a2 - b2;
+        const radical = sqrt(b2 * b2 - a2 * c2);
+        const plus = offset + radical;
+        const minus = offset - radical;
+        const t1 = abs(plus) < abs(minus) ? a2 / minus : plus / d2;
+        const t2 = abs(minus) < abs(plus) ? a2 / plus : minus / d2;
+        return [t1, t2].filter(reduce);
       } else if (b2 !== c2 && d2 === 0) {
         return [(2 * b2 - c2) / (2 * b2 - 2 * c2)].filter(reduce);
       }

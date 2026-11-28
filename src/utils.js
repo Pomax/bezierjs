@@ -538,11 +538,15 @@ const utils = {
         c = aligned[2].y,
         d = a - 2 * b + c;
       if (d !== 0) {
-        const m1 = -sqrt(b * b - a * c),
-          m2 = -a + b,
-          v1 = -(m1 + m2) / d,
-          v2 = -(-m1 + m2) / d;
-        return [v1, v2].filter(reduce);
+        const offset = a - b;
+        const radical = sqrt(b * b - a * c);
+        const plus = offset + radical;
+        const minus = offset - radical;
+        // The roots' product is a/d. Use it for the smaller numerator
+        // to avoid cancellation when offset and radical nearly coincide.
+        const t1 = abs(plus) < abs(minus) ? a / minus : plus / d;
+        const t2 = abs(minus) < abs(plus) ? a / plus : minus / d;
+        return [t1, t2].filter(reduce);
       } else if (b !== c && d === 0) {
         return [(2 * b - c) / (2 * b - 2 * c)].filter(reduce);
       }
