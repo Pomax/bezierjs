@@ -55,6 +55,18 @@ describe(`Cubic bezier`, () => {
     });
   });
 
+  describe(`straight diagonal`, () => {
+    const b = new Bezier(0, 0, 1, 1, 2, 2, 3, 3);
+
+    test(`is simple`, () => {
+      expect(b.simple()).toBe(true);
+    });
+
+    test(`reduces to the whole curve`, () => {
+      expect(b.reduce().map((segment) => segment.points)).toEqual([b.points]);
+    });
+  });
+
   describe(`from point set`, () => {
     const M = { x: 200 / 3, y: 100 / 3 };
     const pts = [{ x: 0, y: 0 }, M, { x: 100, y: 100 }];

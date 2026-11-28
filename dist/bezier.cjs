@@ -1110,6 +1110,7 @@ var Bezier = class {
     if (this._3d) {
       s += n1.z * n2.z;
     }
+    s = s < -1 ? -1 : s > 1 ? 1 : s;
     return abs2(acos2(s)) < pi2 / 3;
   }
   reduce() {

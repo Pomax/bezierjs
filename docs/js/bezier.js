@@ -1530,6 +1530,7 @@ class Bezier {
     if (this._3d) {
       s += n1.z * n2.z;
     }
+    s = s < -1 ? -1 : s > 1 ? 1 : s;
     return abs$1(acos$1(s)) < pi$1 / 3;
   }
 
