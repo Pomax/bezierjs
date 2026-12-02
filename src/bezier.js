@@ -258,17 +258,16 @@ class Bezier {
 
   on(point, error) {
     error = error || 5;
-    const lut = this.getLUT(),
-      hits = [];
-    for (let i = 0, c, t = 0; i < lut.length; i++) {
-      c = lut[i];
-      if (utils.dist(c, point) < error) {
-        hits.push(c);
-        t += i / lut.length;
+    const lut = this.getLUT();
+    let sum = 0;
+    let hits = 0;
+    for (const sample of lut) {
+      if (utils.dist(sample, point) < error) {
+        sum += sample.t;
+        hits++;
       }
     }
-    if (!hits.length) return false;
-    return (t /= hits.length);
+    return hits ? sum / hits : false;
   }
 
   project(point) {
